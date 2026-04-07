@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Premium Animated Landing Page</title>
+
+<style>
+/* -------------------- GLOBAL -------------------- */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: #0a0a0a;
+  color: white;
+  overflow-x: hidden;
+}
+
+h1, h2, p {
+  margin: 0;
+}
+
+/* Gradient Text */
+.gradient-text {
+  background: linear-gradient(90deg, #7f5af0, #2cb67d, #ff8e3c);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* -------------------- PARALLAX HERO -------------------- */
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Parallax background */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: url("https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+  filter: brightness(0.4);
+  transform: scale(1.2);
+  z-index: -2;
+  animation: parallax 20s linear infinite;
+}
+
+@keyframes parallax {
+  0% { transform: scale(1.2) translateY(0); }
+  50% { transform: scale(1.2) translateY(-20px); }
+  100% { transform: scale(1.2) translateY(0); }
+}
+
+/* Hero content animation */
+.hero h1 {
+  font-size: 4rem;
+  animation: fadeUp 1.4s ease forwards;
+  opacity: 0;
+}
+
+.hero p {
+  font-size: 1.3rem;
+  margin-top: 10px;
+  opacity: 0;
+  animation: fadeUp 2s ease forwards;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Neon Glow Button */
+.btn-neon {
+  margin-top: 30px;
+  padding: 15px 45px;
+  font-size: 1.2rem;
+  color: white;
+  background: transparent;
+  border: 2px solid #7f5af0;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  box-shadow: 0 0 10px #7f5af0;
+}
+
+.btn-neon:hover {
+  box-shadow: 0 0 25px #7f5af0, 0 0 50px #7f5af0;
+  transform: scale(1.05);
+}
+
+/* Floating Element */
+.float {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-18px); }
+}
+
+/* -------------------- SECTIONS -------------------- */
+.section {
+  padding: 100px 20px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(60px);
+  transition: 1.2s ease;
+}
+
+.section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Feature Cards */
+.features {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 40px;
+}
+
+.card {
+  background: #111;
+  padding: 25px;
+  width: 280px;
+  border-radius: 15px;
+  text-align: left;
+  box-shadow: 0 0 15px rgba(127,90,240,0.2);
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 1s ease;
+}
+
+.card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Gradient border animation */
+.card:hover {
+  border: 2px solid;
+  border-image: linear-gradient(45deg, #7f5af0, #2cb67d, #ff8e3c) 1;
+  transform: translateY(-10px);
+}
+
+/* -------------------- FOOTER -------------------- */
+footer {
+  text-align: center;
+  padding: 40px;
+  opacity: 0.6;
+}
+
+/* Make text responsive */
+@media (max-width: 600px) {
+  .hero h1 { font-size: 2.5rem; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- -------------------- HERO -------------------- -->
+<div class="hero">
+  <h1 class="gradient-text float">Premium Web Experience</h1>
+  <p>Stunning animations, smooth effects, and elegant design.</p>
+  <button class="btn-neon">Get Started</button>
+</div>
+
+<!-- -------------------- FEATURES SECTION -------------------- -->
+<div class="section">
+  <h2 class="gradient-text">✨ Exclusive Features</h2>
+
+  <div class="features">
+    <div class="card">🔥 Parallax backgrounds</div>
+    <div class="card">🌈 Dynamic gradients</div>
+    <div class="card">⚡ Neon lighting effects</div>
+    <div class="card">🎞 Smooth reveal animations</div>
+    <div class="card">📱 Fully responsive layout</div>
+    <div class="card">🔮 Premium aesthetic</div>
+  </div>
+</div>
+
+<!-- -------------------- ABOUT SECTION -------------------- -->
+<div class="section">
+  <h2 class="gradient-text">🚀 Why Choose This Design?</h2>
+  <p>It’s modern, fast, and visually captivating. Perfect for portfolios, startups, or creative landing pages.</p>
+</div>
+
+<footer>© 2026 Premium Landing Page Design</footer>
+
+<!-- -------------------- JAVASCRIPT -------------------- -->
+<script>
+// Scroll reveal logic
+const reveals = document.querySelectorAll(".section, .card");
+
+const revealOnScroll = () => {
+  for (let el of reveals) {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight - 80) {
+      el.classList.add("visible");
+    }
+  }
+};
+
+window.addEventListener("scroll", revealOnScroll);
+revealOnScroll();
+</script>
+
+</body>
+</html>
